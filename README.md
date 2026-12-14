@@ -1,5 +1,11 @@
 # 토스증권 Open API 파이썬 스타터 (Free)
 
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+[![Toss Open API v1.2.32](https://img.shields.io/badge/Toss%20Open%20API-v1.2.32-0064FF)](https://developers.tossinvest.com/docs)
+[![WebSocket AsyncAPI 3.0](https://img.shields.io/badge/WebSocket-AsyncAPI%203.0-7c5cff)](https://developers.tossinvest.com/docs)
+[![DRY_RUN default](https://img.shields.io/badge/orders-DRY__RUN%20by%20default-orange)](toss_api.py)
+
 토스증권이 공개한 **Open API** 를 파이썬으로 다루는 가장 작은 시작점입니다.
 이 저장소의 코드 두 개(약 500줄)에 **토큰 발급 → 계좌 조회 → 현재가·호가 → 순수 현금 조회 → 매수 주문 → 서버 OCO 조건주문 → 실시간 웹소켓 구독** 이 모두 들어 있습니다.
 
@@ -12,6 +18,15 @@
 
 **한국어 가이드(웹소켓·OCO 실전 예제 포함)**: <https://hyolab.io/blog/toss-invest-open-api-python-starter-guide>
 **완성형 프로 스타터킷(국/미장 통합 봇 + 스크리너 + 백테스터 + 웹 대시보드, $19)**: <https://portnet.gumroad.com/l/toss-invest-python-starter>
+
+### 이 저장소로 5분 안에 할 수 있는 것
+
+- API 키를 넣고 `python toss_api.py` → 토큰 발급·계좌·현재가·가용현금까지 한 번에 점검
+- `example_realtime.py NVDA SOXL` → 실시간 체결·호가 웹소켓 구독 (PING·백오프·재구독 포함)
+- `place_oco()` → PC가 꺼져도 서버가 지켜주는 익절+손절 조건주문
+- 모든 주문은 `dry_run=True` 가 기본이라, 코드를 읽는 동안 실수로 주문이 나가지 않습니다
+
+> **Pro가 필요할 때**: 국장·미장을 한 프로세스로 자동 전환하고, 11,000+ 종목 스크리너·백테스터·웹 대시보드·킬스위치까지 필요하다면 [**Pro 스타터킷 ($19)**](https://portnet.gumroad.com/l/toss-invest-python-starter)을 보세요. 이 저장소(Free)는 그 핵심 API 레이어만 MIT로 공개한 버전입니다.
 
 ---
 
@@ -52,11 +67,13 @@ cp .env.example .env    # Windows: copy .env.example .env
 # .env 에 TOSS_CLIENT_ID / TOSS_CLIENT_SECRET 입력
 ```
 
-## 3. 연결 점검
+## 3. 실행 화면 (연결 점검)
 
 ```bash
 python toss_api.py
 ```
+
+키와 허용 IP가 맞으면 아래처럼 한 번에 출력됩니다.
 
 ```text
 1) 토큰 발급 ...
