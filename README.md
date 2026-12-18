@@ -16,7 +16,7 @@
 > ⚠️ 토스증권 Open API에는 **모의투자 환경이 없습니다.** 이 코드는 `dry_run=True` 가 기본이라 실수로 주문이 나가지 않습니다.
 > 실주문은 `TossClient(dry_run=False)` 로 명시해야만 전송됩니다.
 
-**한국어 가이드(웹소켓·OCO 실전 예제 포함)**: <https://hyolab.io/blog/toss-invest-open-api-python-starter-guide>
+**한국어 가이드(웹소켓·OCO 실전 예제 포함)**: <https://hyomuel.com/blog/toss-invest-open-api-python-starter-guide>
 **완성형 프로 스타터킷(국/미장 통합 봇 + 스크리너 + 백테스터 + 웹 대시보드, $19)**: <https://portnet.gumroad.com/l/toss-invest-python-starter>
 
 ### 이 저장소로 5분 안에 할 수 있는 것
